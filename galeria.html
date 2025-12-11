@@ -4,16 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Galéria | MNM Forgách-Lipthay Kastélymúzeum</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
+
+    <style>
+        /* --- GALÉRIA KÁRTYÁK STÍLUSA (Kép rács) --- */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Reszponzív 3 oszlopos rács */
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .image-link {
+            display: block;
+            line-height: 0; /* Eltávolítja az extra helyet a kép alatt */
+        }
+
+        .image-link img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover; /* Fontos: kitölti a dobozt, de nem torzítja a képet */
+            display: block;
+        }
+
+        .caption {
+            padding: 15px;
+            font-size: 0.95rem;
+            color: #555;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+    </style>
 </head>
 <body>
 
-<header class="hero subpage-hero gallery-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg');"> 
+<header class="hero subpage-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg');"> 
     <div class="overlay"></div>
     <div class="hero-content">
-        <h1>Képgaléria</h1>
-        <p>Pillantás a kastély termeibe és a kiállításokba.</p>
+        <h1>Kastélymúzeum Galéria</h1>
+        <p>A Forgách-Lipthay Kastélymúzeum legszebb pillanatai képekben.</p>
     </div>
 </header>
 
@@ -24,98 +70,96 @@
         <li><a href="kiallitasok.html">Kiállítások</a></li>
         <li><a href="galeria.html" class="active">Galéria</a></li>
         <li><a href="programok.html">Programok</a></li>
+        <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
         <li><a href="foglalas.html">Foglalás</a></li>
         <li><a href="kapcsolat.html">Kapcsolat</a></li>
     </ul>
 </nav>
 
 <main>
-    
     <section class="section">
-        <h2 class="section-title">A Kastély Pillanatai</h2>
+        <h2 class="section-title text-center">Fényképek a Kastélyról és a Kiállításokról</h2>
         
-        <div class="gallery-grid"> 
+        <div class="gallery-grid">
             
-            <figure class="gallery-item">
-                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
+            <div class="gallery-item">
+                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank" class="image-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A kastélymúzeum főhomlokzata napos időben">
                 </a>
-                <figcaption>A Főhomlokzat</figcaption>
-            </figure>
+                <div class="caption">A kastély főhomlokzata</div>
+            </div>
+
+            <div class="gallery-item">
+                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank" class="image-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A kastély bejárata és az udvar">
+                </a>
+                <div class="caption">Belső udvar és bejárat</div>
+            </div>
+
+            <div class="gallery-item">
+                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank" class="image-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="Barokk kiállítás részlete">
+                </a>
+                <div class="caption">A Barokk kiállítás egy terme</div>
+            </div>
+
+            <div class="gallery-item">
+                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank" class="image-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="Az egyik díszes szalon">
+                </a>
+                <div class="caption">A díszterem mennyezete</div>
+            </div>
             
-            <figure class="gallery-item">
-                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
+            <div class="gallery-item">
+                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank" class="image-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="Történelmi portrék gyűjteménye">
                 </a>
-                <figcaption>A Kastélypark tavaszi fényben</figcaption>
-            </figure>
+                <div class="caption">Portrék a folyosón</div>
+            </div>
 
-            <figure class="gallery-item">
-                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
+            <div class="gallery-item">
+                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank" class="image-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="Esti kép a kastélyról">
                 </a>
-                <figcaption>A kastély oldalnézetből</figcaption>
-            </figure>
+                <div class="caption">A kastély éjszakai megvilágításban</div>
+            </div>
 
-            <figure class="gallery-item">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                </a>
-                <figcaption>Belső kiállítási tér</figcaption>
-            </figure>
-
-            <figure class="gallery-item">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                </a>
-                <figcaption>Múzeumi tárgyak gyűjteménye</figcaption>
-            </figure>
-
-            <figure class="gallery-item">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                </a>
-                <figcaption>Téli látkép</figcaption>
-            </figure>
-            
-            <figure class="gallery-item">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                </a>
-                <figcaption>Barokk kiállítási enteriőr</figcaption>
-            </figure>
-            
-            <figure class="gallery-item">
-                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                </a>
-                <figcaption>Festmény gyűjtemény</figcaption>
-            </figure>
-
-            <figure class="gallery-item">
-                <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                </a>
-                <figcaption>Esti megvilágítás</figcaption>
-            </figure>
-            
         </div>
     </section>
-
 </main>
 
 <footer>
-    <div class="footer-content">
-        <div class="footer-hours">
-            <h4>Nyitvatartás</h4>
-            <p>Kedd - Szombat: 10:00 – 16:00</p>
-            <p>Vasárnap - Hétfő: Zárva</p>
+    <div class="footer-content-new">
+        <div class="footer-col">
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
         </div>
-        <div class="footer-info">
-            <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+        <div class="footer-col">
+            <h4>Navigáció</h4>
+            <ul>
+                <li><a href="tortenet.html">Történet</a></li>
+                <li><a href="kiallitasok.html">Kiállítások</a></li>
+                <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
+                <li><a href="kapcsolat.html">Elérhetőségek</a></li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Kövessen minket</h4>
+            <div class="social-icons">
+                <a href="#">F</a> 
+                <a href="#">I</a>
+            </div>
         </div>
     </div>
+    <div class="footer-bottom">
+        <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+    </div>
 </footer>
+
+<a href="gyik.html" class="floating-help-btn" title="Gyakran Ismételt Kérdések / Segítség">?</a>
 
 </body>
 </html>

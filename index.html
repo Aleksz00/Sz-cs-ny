@@ -6,15 +6,120 @@
     <title>MNM Forgách-Lipthay Kastélymúzeum</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
+
+    <style>
+        /* --- FŐOLDALI KIEGÉSZÍTŐ STÍLUSOK --- */
+
+        /* Kiállítások és Programok csempék */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .feature-tile {
+            position: relative;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-tile:hover {
+            transform: translateY(-5px);
+        }
+
+        .tile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7); /* Sötétíti a képet a szöveg olvashatósága érdekében */
+            transition: transform 0.5s ease;
+        }
+
+        .feature-tile:hover .tile-image {
+            transform: scale(1.05);
+        }
+
+        .tile-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 30px;
+            color: #fff;
+            z-index: 10;
+        }
+
+        .tile-content h3 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .tile-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Történeti kiemelés */
+        .history-feature {
+            background-color: #fcf8f3; 
+            padding: 60px 20px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .history-feature h2 {
+            color: var(--color-primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .history-feature p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+        
+        .history-feature .btn {
+            margin-top: 30px;
+        }
+        
+        /* Nyitvatartás sáv */
+        .info-bar {
+            background-color: var(--color-secondary);
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-bar strong {
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body>
 
-<header class="hero main-hero">
+<header class="hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg');"> 
     <div class="overlay"></div>
     <div class="hero-content">
         <h1>MNM Forgách-Lipthay Kastélymúzeum</h1>
-        <p>Barokk építészet és kulturális örökség Szécsényben</p>
-        <a href="foglalas.html" class="btn primary-btn">Látogatás Foglalása</a>
+        <p class="lead-text">Barokk örökség és nemesi élet. Fedezze fel Szécsény ékszerdobozát!</p>
+        <div class="hero-buttons">
+            <a href="foglalas.html" class="btn primary-btn">Online Foglalás</a>
+            
+        </div>
     </div>
 </header>
 
@@ -25,83 +130,62 @@
         <li><a href="kiallitasok.html">Kiállítások</a></li>
         <li><a href="galeria.html">Galéria</a></li>
         <li><a href="programok.html">Programok</a></li>
+        <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
         <li><a href="foglalas.html">Foglalás</a></li>
         <li><a href="kapcsolat.html">Kapcsolat</a></li>
     </ul>
 </nav>
 
 <main>
+    <div class="info-bar">
+        <span>**Nyitvatartás:** Kedd–vasárnap: 10:00 – 16:00</span>
+        <span>**Jegyár:** Felnőtt jegy 1600 Ft/fő</span>
+        <span>**Fizetés:** Készpénz</span>
+    </div>
+    
+    <section class="section text-center">
+        <h2 class="section-title">Üdvözöljük a Kastélymúzeumban!</h2>
+        <p class="lead-text">Lépjen be a Szécsényben található Forgách-Lipthay Kastélymúzeumba, ahol a barokk művészet és a nemesi élet története elevenedik meg a falak között. Állandó és időszakos kiállításaink várják azokat, akik betekintést szeretnének nyerni a Nógrád vármegyei főúri családok egykor pompás világába.</p>
+    </section>
 
-    <section class="section news-section">
-        <h2 class="section-title">Aktuális hírek és események</h2>
+    <div class="history-feature">
+        <h2 class="section-title">Egy Főúri Rezidencia Évszázadai</h2>
+        <p>A 18. század közepén épült kastély a Forgách család megrendelésére valósult meg, és azóta is a helyi történelem egyik legfontosabb emléke. Túra az idővonal mentén: a barokk fénykortól a 20. századi újjászületésig.</p>
+        <a href="tortenet.html" class="btn primary-btn">Kastélyunk Története</a>
+    </div>
+
+    <section class="section">
+        <h2 class="section-title text-center">Fedezze fel legújabb programjainkat</h2>
         
-        <div class="news-slider">
+        <div class="feature-grid">
             
-            <div class="news-card-new">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" ></a>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                <div class="card-content">
-                    <span class="category">Kiállítás</span>
-                    <h3>Új időszaki kiállítás</h3>
-                    <p>Megnyílt a “Forgách család öröksége” kiállítás a kastélyban. Ne hagyja ki!</p>
-                    <a href="kiallitasok.html" class="link-btn">További információ</a>
+            <a href="kiallitasok.html" class="feature-tile">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A kastély barokk termeinek bemutatása" class="tile-image">
+                <div class="tile-content">
+                    <h3 class="nevek">Állandó és Időszakos Kiállítások</h3>
+                    <p>Barokk életmód, családi örökség és kortárs művészeti tárlatok.</p>
+                    <span class="btn primary-btn" style="background: var(--color-secondary); color: white; border: none;">Megtekintés</span>
                 </div>
-            </div>
-            
-            <div class="news-card-new">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" ></a>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                <div class="card-content">
-                    <span class="category">Program</span>
-                    <h3>Tárlatvezetés hétvégén</h3>
-                    <p>Csatlakozzon szombati tárlatvezetésünkhöz, fedezze fel a kastély titkait.</p>
-                    <a href="foglalas.html" class="link-btn">Jelentkezés</a>
-                </div>
-            </div>
-            
-            <div class="news-card-new">
-                 <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg"></a>
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
-                <div class="card-content">
-                    <span class="category">Családi</span>
-                    <h3>Interaktív foglalkozások</h3>
-                    <p>Múzeumpedagógiai foglalkozások a helyi történelem és művészetek megismerésére.</p>
-                    <a href="programok.html" class="link-btn">Részletek</a>
-                </div>
-            </div>
-            
-             
-            
-        </div>
-    </section>
+            </a>
 
-    <section class="section intro-new">
-        <h2 class="section-title">Üdvözöljük a múzeumban!</h2>
-        <p class="lead-text">Fedezze fel a Forgách-Lipthay kastély történelmét Szécsény szívében! A magyar vidéki barokk építészet értékes emléke, amely évszázadokon át szolgálta a helyi kultúrát és közösséget.</p>
-        <a href="tortenet.html" class="btn secondary-btn">A kastély története</a>
-    </section>
+            <a href="programok.html" class="feature-tile">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="Barokk est hangulata" class="tile-image">
+                <div class="tile-content">
+                    <h3 class="nevek">Aktuális Programok és Események</h3>
+                    <p>Családi napok, koncertek és szakmai tárlatvezetések a következő hónapokban.</p>
+                    <span class="btn secondary-btn" style="background: var(--color-secondary); color: white; border: none;">Eseménynaptár</span>
+                </div>
+            </a>
 
-    <section class="section service-highlight">
-        <h2 class="section-title">Kiemelt információs pontok</h2>
-        <div class="service-grid">
-            <div class="service-item">
-                <div class="icon-placeholder">📜</div>
-                <h3>Történet</h3>
-                <p>A kastély előzménye a középkori várkastély volt, majd a mai barokk épületet 1753–1763 között építtette a Forgách család.</p>
-                <a href="tortenet.html" class="link-btn">Bővebben</a>
-            </div>
-            <div class="service-item">
-                <div class="icon-placeholder">🏺</div>
-                <h3>Kiállítások</h3>
-                <p>Állandó és időszaki tárlatok a barokk kastély termeiben, a család és a helyi kultúra bemutatásával.</p>
-                <a href="kiallitasok.html" class="link-btn">Bővebben</a>
-            </div>
-            <div class="service-item">
-                <div class="icon-placeholder">📅</div>
-                <h3>Programok</h3>
-                <p>Tárlatvezetés, múzeumpedagógiai foglalkozások és különleges események minden korosztálynak.</p>
-                <a href="programok.html" class="link-btn">Bővebben</a>
-            </div>
+            <a href="galeria.html" class="feature-tile">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A kastély külső homlokzata" class="tile-image">
+                <div class="tile-content">
+                    <h3 class="nevek">Képgaléria</h3>
+                    <p>Tekintse meg a kastély külső és belső tereit bemutató fotókat.</p>
+                    <span class="btn secondary-btn" style="background: var(--color-secondary); color: white; border: none;">Ugrás a galériára</span>
+                </div>
+            </a>
+            
         </div>
     </section>
 
@@ -110,9 +194,10 @@
 <footer>
     <div class="footer-content-new">
         <div class="footer-col">
-            <h4>Nyitvatartás</h4>
-            <p>Kedd - Szombat: 10:00 – 16:00</p>
-            <p>Vasárnap - Hétfő: Zárva</p>
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
         </div>
         <div class="footer-col">
             <h4>Navigáció</h4>
@@ -120,6 +205,7 @@
                 <li><a href="tortenet.html">Történet</a></li>
                 <li><a href="kiallitasok.html">Kiállítások</a></li>
                 <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
                 <li><a href="kapcsolat.html">Elérhetőségek</a></li>
             </ul>
         </div>
@@ -136,60 +222,7 @@
     </div>
 </footer>
 
-<script>
-    const slider = document.querySelector('.news-slider');
-
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-
-    // EGÉR ESEMÉNYEK
-    slider.addEventListener('mousedown', e => {
-        isDown = true;
-        // Csak a slider tartalmához képest számolja az offsetet
-        startX = e.pageX - slider.offsetLeft; 
-        scrollLeft = slider.scrollLeft;
-        slider.style.cursor = 'grabbing';
-    });
-
-    slider.addEventListener('mouseleave', () => {
-        isDown = false;
-        slider.style.cursor = 'grab';
-    });
-    slider.addEventListener('mouseup', () => {
-        isDown = false;
-        slider.style.cursor = 'grab';
-    });
-
-    slider.addEventListener('mousemove', e => {
-        if(!isDown) return;
-        e.preventDefault();
-        
-        const x = e.pageX - slider.offsetLeft;
-        const walk = (x - startX) * 2; // Gyorsabb görgetés 
-        slider.scrollLeft = scrollLeft - walk;
-    });
-
-    // ÉRINTÉS ESEMÉNYEK (MOBIL TÁMOGATÁS)
-    slider.addEventListener('touchstart', e => {
-        isDown = true;
-        startX = e.touches[0].pageX - slider.offsetLeft;
-        scrollLeft = slider.scrollLeft;
-    }, { passive: true }); // passive: true a jobb mobil teljesítményért
-
-    slider.addEventListener('touchend', () => {
-        isDown = false;
-    });
-
-    slider.addEventListener('touchmove', e => {
-        if(!isDown) return;
-        
-        const x = e.touches[0].pageX - slider.offsetLeft;
-        const walk = (x - startX) * 2;
-        slider.scrollLeft = scrollLeft - walk;
-    }, { passive: true });
-
-</script>
+<a href="gyik.html" class="floating-help-btn" title="Gyakran Ismételt Kérdések / Segítség">?</a>
 
 </body>
 </html>

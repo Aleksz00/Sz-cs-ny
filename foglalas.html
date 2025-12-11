@@ -8,43 +8,36 @@
     <link rel="stylesheet" href="index.css">
 
     <style>
+        /* CSS a foglalási űrlaphoz (az index.css-ben nincs definiálva, ezért itt tartjuk) */
         .booking-form {
-            max-width: 500px;
-            margin: 40px auto; /* Centrírozza az űrlapot a szekcióban */
-            padding: 30px;
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 40px;
             background: #fff;
             border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            border-top: 5px solid var(--color-secondary); /* Kiemelés */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--color-secondary);
         }
 
-        .booking-form select,
-        .booking-form input[type="date"] {
-            /* Input stílusok a contact-form-ból öröklődnek, de explicit stílusok a date és select elemeknek */
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-family: var(--font-sans);
-            color: var(--color-text);
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        /* Input mezők egységesítése */
-        .booking-form input:not([type="submit"]), 
+        .booking-form input,
         .booking-form select,
         .booking-form textarea {
-            display: block;
             width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: var(--font-sans);
         }
 
-        .booking-form .primary-btn {
-            margin-top: 20px;
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: var(--color-secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(168, 121, 50, 0.2);
         }
     </style>
 </head>
@@ -53,8 +46,8 @@
 <header class="hero subpage-hero booking-hero"> 
     <div class="overlay"></div>
     <div class="hero-content">
-        <h1>Látogatás Foglalása</h1>
-        <p>Csoportos bejelentkezés, tárlatvezetés és múzeumpedagógia igénylése.</p>
+        <h1>Online Foglalás</h1>
+        <p>Küldje el foglalási igényét e-mailben a Formspree integrációval.</p>
     </div>
 </header>
 
@@ -65,55 +58,44 @@
         <li><a href="kiallitasok.html">Kiállítások</a></li>
         <li><a href="galeria.html">Galéria</a></li>
         <li><a href="programok.html">Programok</a></li>
-        <li><a href="foglalas.html" class="active">Foglalás</a></li>
+        <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
+        <li><a href="foglalas.html">Foglalás</a></li>
         <li><a href="kapcsolat.html">Kapcsolat</a></li>
     </ul>
 </nav>
 
 <main>
     <section class="section text-center">
-        <h2 class="section-title">Bejelentkezés és Igénylés</h2>
-        <p class="lead-text">Kérjük, töltse ki az űrlapot a kívánt látogatási dátum és a szolgáltatás pontos megjelölésével. Csoportos foglalás esetén javasoljuk, hogy legalább két héttel előre regisztráljon.</p>
+        <h2 class="section-title">Kérjen Időpontot vagy Jegyeket</h2>
+        <p class="lead-text" style="text-align: center; max-width: 800px; margin: auto;">Kérjük, töltse ki az űrlapot. Az elküldött adatokra válaszolva kollégánk felveszi Önnel a kapcsolatot a megerősítés céljából.</p>
         
-        <form class="contact-form booking-form">
+        <form class="booking-form" action="https://formspree.io/f/mblnpdpd"
+  method="POST"
+>
             
-            <div class="form-group">
-                <input type="text" placeholder="Az Ön teljes neve" required>
-            </div>
+            <input type="text" name="Név" placeholder="Az Ön teljes neve" required>
             
-            <div class="form-group">
-                <input type="email" placeholder="Email cím" required>
-            </div>
+            <input type="email" name="_replyto" placeholder="Email cím (ide kapja a választ)" required>
 
-            <div class="form-group">
-                <input type="tel" placeholder="Telefonszám (opcionális)">
-            </div>
+            <select name="Szolgáltatás Típusa" required>
+                <option value="">— Kérem, válasszon szolgáltatást —</option>
+                <option value="Általános látogatás">Általános látogatás (Csoportos)</option>
+                <option value="Tárlatvezetés">Tárlatvezetés</option>
+                <option value="Múzeumpedagógia">Múzeumpedagógiai foglalkozás</option>
+                <option value="Esemény helyszín bérlés">Esemény helyszín bérlés</option>
+            </select>
             
-            <div class="form-group">
-                <label for="service-type" class="sr-only"></label>
-                <select id="service-type" required>
-                    <option value="">— Kérem, válasszon szolgáltatást —</option>
-                    <option value="group">Csoportos látogatás (Regisztráció)</option>
-                    <option value="guided">Tárlatvezetés (Fix időpontban)</option>
-                    <option value="pedagogy">Múzeumpedagógiai foglalkozás</option>
-                    <option value="event">Rendezvény/terembérlés (Kapcsolatot javaslunk)</option>
-                </select>
-            </div>
+            <input type="date" name="Kívánt Dátum" title="Kívánt látogatási dátum" required>
             
-            <div class="form-group">
-                <input type="date" title="Kívánt dátum" required>
-            </div>
-            
-            <div class="form-group">
-                <input type="number" placeholder="Létszám (Fő)" min="1" required>
-            </div>
-            
-            <div class="form-group">
-                <textarea placeholder="Egyéb megjegyzések / Különleges igények"></textarea>
-            </div>
+            <input type="number" name="Létszám" placeholder="Létszám (Fő)" min="1" required>
 
-            <button type="submit" class="btn primary-btn">Foglalás Elküldése</button>
+            <textarea name="Üzenet" placeholder="Bármilyen egyéb kérés, megjegyzés (pl. óvodás csoport)" rows="4"></textarea>
+            
+            <button type="submit" class="btn primary-btn" style="margin-top: 20px; width: 100%;">Foglalási Igény Elküldése</button>
+
+            <p style="font-size: 0.85em; color: #777; margin-top: 15px;">*Az elküldés után a Formspree visszaigazoló oldalát látja. A tényleges foglalásról a múzeum emailben értesíti.*</p>
         </form>
+        
     </section>
 </main>
 
@@ -146,6 +128,6 @@
         <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
     </div>
 </footer>
-
+<a href="gyik.html" class="floating-help-btn" title="Gyakran Ismételt Kérdések / Segítség">?</a>
 </body>
 </html>

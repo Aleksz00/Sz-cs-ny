@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYIK és Házirend | MNM Forgách-Lipthay Kastélymúzeum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        /* Stílusok a GYIK (Akkordeon) szekcióhoz */
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary-dark);
+            padding: 18px 20px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background-color: #f0e6d6;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            background-color: #fff;
+            border-top: 1px solid #eee;
+            display: none; /* Alapértelmezetten rejtett */
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-question .arrow {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Stílusok a Házirendhez */
+        .rules-section {
+            padding-top: 20px;
+        }
+
+        .rules-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-list li {
+            background-color: #fcf8f3;
+            border-left: 5px solid var(--color-secondary);
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+
+        .rules-list li strong {
+            color: var(--color-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero subpage-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg');">  
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Gyakran Ismételt Kérdések (GYIK) és Házirend</h1>
+        <p>A legfontosabb tudnivalók, hogy látogatása a lehető legkényelmesebb legyen.</p>
+    </div>
+</header>
+
+<nav class="menu sticky-nav">
+    <ul>
+        <li><a href="index.html">Főoldal</a></li>
+        <li><a href="tortenet.html">Történet</a></li>
+        <li><a href="kiallitasok.html">Kiállítások</a></li>
+        <li><a href="galeria.html">Galéria</a></li>
+        <li><a href="programok.html">Programok</a></li>
+        <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
+        <li><a href="gyik.html" class="active">GYIK & Házirend</a></li>
+        <li><a href="foglalas.html">Foglalás</a></li>
+        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="section">
+        <h2 class="section-title text-center">Gyakran Ismételt Kérdések (GYIK)</h2>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Mikor tart nyitva a múzeum?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    A kastélymúzeum keddtől vasárnapig 10:00 és 16:00 óra között várja látogatóit. Hétfőn szünnap van. Kérjük, vegye figyelembe, hogy minden hónap utolsó vasárnapján ingyenes a belépés!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Lehetséges bankkártyával vagy SZÉP kártyával fizetni?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Jelenleg sajnos csak **készpénzes fizetésre** van lehetőség a helyszínen. Bankkártyás és SZÉP kártyás fizetést nem tudunk elfogadni.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Lehet fotózni a kiállításokon?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Igen, nem kereskedelmi célú fotó- és videófelvételek készítése engedélyezett, amennyiben nem zavarja a többi látogatót. **Vaku és állvány használata tilos!** A fotózás ára 500 Ft
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Van lehetőség parkolásra?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    A kastély közvetlen közelében, az Ady Endre utcában, vagy a közeli főtér környékén számos ingyenes parkolóhely áll rendelkezésre.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Van-e ruhatár vagy csomagmegőrző?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Igen, a jegypénztár közelében biztosítunk ruhatári lehetőséget. Kérjük, a nagyobb táskákat, hátizsákokat és esernyőket hagyja a ruhatárban a kiállítóterek védelme érdekében.
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="section rules-section">
+        <h2 class="section-title text-center">Látogatói Házirend</h2>
+        <p class="lead-text text-center" style="max-width: 800px; margin: auto;">Kérjük, tartsa be az alábbi szabályokat, hogy óvjuk értékes gyűjteményeinket, és kellemes élményt biztosítsunk minden látogató számára.</p>
+
+        <div class="faq-container">
+            <ul class="rules-list">
+                <li><strong>Tilos a tárgyak érintése:</strong> Kérjük, ne érintsen meg semmilyen kiállítási tárgyat, falfelületet, vagy vitrint.</li>
+                <li><strong>Evés és ivás:</strong> A kiállítóterekben tilos ételt és italt fogyasztani.</li>
+                <li><strong>Hangos beszélgetés:</strong> Kérjük, kerülje a hangos telefonbeszélgetést, és használja a fülhallgatót a hangos tárlatvezetéshez.</li>
+                <li><strong>Dohányzás:</strong> A kastély teljes területén és a bejárat közvetlen közelében tilos a dohányzás.</li>
+                <li><strong>Állatok:</strong> Állatok (kivéve vakvezető kutya) bevitele a kiállítóterekbe nem engedélyezett.</li>
+                <li><strong>Biztonsági távolság:</strong> Kérjük, tartson megfelelő távolságot a kiállítási tárgyaktól.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content-new">
+        <div class="footer-col">
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigáció</h4>
+            <ul>
+                <li><a href="tortenet.html">Történet</a></li>
+                <li><a href="kiallitasok.html">Kiállítások</a></li>
+                <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
+                <li><a href="kapcsolat.html">Elérhetőségek</a></li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Kövessen minket</h4>
+            <div class="social-icons">
+                <a href="#">F</a> 
+                <a href="#">I</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+    </div>
+</footer>
+
+<script>
+    // Egyszerű JavaScript az Akkordeon (GYIK) működéséhez
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+            // Bezárja az összes többi nyitott elemet
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) {
+                    otherItem.classList.remove('active');
+                }
+            });
+            // Megnyitja/bezárja az aktuális elemet
+            item.classList.toggle('active');
+        });
+    });
+</script>
+
+</body>
+</html>

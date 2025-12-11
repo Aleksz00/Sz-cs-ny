@@ -31,8 +31,11 @@ h1, h2, h3 {
     color: var(--color-primary);
     margin-top: 0;
     font-weight: 700;
+  
 }
-
+.nevek{
+    color: white;
+}
 
 /* ======================================================= */
 /* HELPER CLASSES ÉS ÁLTALÁNOS SZEKCIÓ STÍLUSOK */
@@ -761,5 +764,43 @@ footer {
 @media (max-width: 768px) {
     .news-card-new {
         width: 300px; /* Kisebb szélesség mobilon */
+    }
+}
+/* --- LEBEGŐ GYIK/SEGÍTSÉG GOMB --- */
+.floating-help-btn {
+    position: fixed; /* Fix pozíció a képernyőhöz képest */
+    bottom: 30px; /* Alulról 30px távolság */
+    right: 30px; /* Jobbról 30px távolság */
+    z-index: 1000; /* Mindig felül legyen */
+    
+    /* Gomb stílus */
+    background-color: var(--color-secondary); /* A másodlagos szín (barna/arany) */
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Kör alak */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    font-size: 1.8rem; /* Nagy kérdőjel méret */
+    font-family: var(--font-sans);
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+
+.floating-help-btn:hover {
+    background-color: #9c6c31; /* Sötétebb árnyalat */
+}
+
+/* Kisebb képernyőkhöz optimalizálás */
+@media (max-width: 600px) {
+    .floating-help-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
     }
 }

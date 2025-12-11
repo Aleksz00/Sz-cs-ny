@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jegyinformáció és Nyitvatartás | MNM Forgách-Lipthay Kastélymúzeum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        /* --- TÁBLÁZAT ÉS NYITVATARTÁS STÍLUS --- */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Nyitvatartás + Jegyárak táblázat */
+            gap: 50px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        /* Nyitvatartási doboz */
+        .hours-box {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .hours-box h3 {
+            font-family: var(--font-serif);
+            color: var(--color-secondary);
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .hours-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1.05rem;
+        }
+
+        .hours-list li span:first-child {
+            font-weight: 600;
+            color: var(--color-primary-dark);
+        }
+
+        /* Jegyár táblázat */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-sans);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .price-table th, .price-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .price-table th {
+            background-color: var(--color-primary-dark);
+            color: #fff;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .price-table tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        .price-table tr:hover {
+            background-color: #f7f7f7;
+        }
+        
+        .price-table td strong {
+            color: var(--color-secondary);
+        }
+
+        /* Fizetési módok szekció */
+        .payment-methods {
+            max-width: 1100px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        
+        .payment-methods h3 {
+            font-family: var(--font-serif);
+            color: var(--color-primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .payment-methods p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+
+        /* Reszponzivitás: egymás alá kerülnek a mobil nézetben */
+        @media screen and (max-width: 800px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .price-table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero subpage-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg');"> 
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Jegyinformáció és Nyitvatartás</h1>
+        <p>Tájékozódjon a belépőjegyek árairól, kedvezményekről és a múzeum aktuális nyitvatartási rendjéről.</p>
+    </div>
+</header>
+
+<nav class="menu sticky-nav">
+    <ul>
+        <li><a href="index.html">Főoldal</a></li>
+        <li><a href="tortenet.html">Történet</a></li>
+        <li><a href="kiallitasok.html">Kiállítások</a></li>
+        <li><a href="galeria.html">Galéria</a></li>
+        <li><a href="programok.html">Programok</a></li>
+        <li><a href="jegyinformacio.html" class="active">Jegyinformáció</a></li>
+        <li><a href="foglalas.html">Foglalás</a></li>
+        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="section">
+        <h2 class="section-title text-center">Nyitvatartás és Belépőjegyek</h2>
+        
+        <div class="info-grid">
+            
+            <div class="hours-box">
+                <h3>Nyitvatartási Idő</h3>
+                <p>A kastélymúzeum egész évben várja látogatóit, kivéve ünnepnapokon és a megjelölt szünnapokon.</p>
+                <ul class="hours-list">
+                    <li>
+                        <span>Kedd – Vasárnap</span>
+                        <span>10:00 – 16:00</span>
+                    </li>
+                    <li>
+                        <span>Hétfő</span>
+                        <span>Zárva (Szünnap)</span>
+                    </li>
+                    <li>
+                        <span>Pénztárzárás</span>
+                        <span>15:30</span>
+                    </li>
+                    <li>
+                        <span>Minden hónap utolsó vasárnapja</span>
+                        <span>Ingyenes belépés*</span>
+                    </li>
+                </ul>
+                <p style="font-size: 0.9rem; margin-top: 20px; color: #777;">*Az ingyenes belépés a jogszabályban meghatározott személyekre vonatkozik. Kérjük, tájékozódjon a részletekről a GYIK oldalon!</p>
+            </div>
+
+            <div class="prices-container">
+                <h3>Belépőjegy árak</h3>
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Jegy típusa</th>
+                            <th>Ár (HUF)</th>
+                            <th>Megjegyzés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>**Felnőtt Alapjegy**</td>
+                            <td>**1600 Ft**</td>
+                            <td>18 és 62 év közötti felnőttek részére.</td>
+                        </tr>
+                        <tr>
+                            <td>**Kedvezményes Jegy**</td>
+                            <td>**800 Ft**</td>
+                            <td>Diákok (6-26 év), Nyugdíjasok (62-70 év). Igazolvány szükséges.</td>
+                        </tr>
+                        <tr>
+                            <td>**Családi Jegy**</td>
+                            <td>**4000 Ft**</td>
+                            <td>2 felnőtt és 2-3 gyermek (6-18 év) részére.</td>
+                        </tr>
+                        <tr>
+                            <td>**Múzeumpedagógia**</td>
+                            <td>**500 Ft/fő**</td>
+                            <td>Csak előzetes bejelentkezéssel, jegyáron felül fizetendő.</td>
+                        </tr>
+                        <tr>
+                            <td>**Ingyenes Belépés**</td>
+                            <td>**0 Ft**</td>
+                            <td>70 év felett, 6 év alatt, pedagógusok, ICOM kártya.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+    
+    <section class="section payment-methods" style="background-color: #fcfcfc;">
+        <h3>Elfogadott Fizetési Módok</h3>
+        <p>Jelenleg a kastélymúzeum jegypénztárában **kizárólag** az alábbi fizetési módokat tudjuk elfogadni:</p>
+        <p style="font-size: 1.3rem; margin-top: 20px; font-weight: 700; color: #8b0000;">KÉSZPÉNZ (HUF)</p>
+        <p style="margin-top: 30px;">
+            <a href="foglalas.html" class="btn primary-btn">tárlatvezetés foglalása</a>
+        </p>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content-new">
+        <div class="footer-col">
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigáció</h4>
+            <ul>
+                <li><a href="tortenet.html">Történet</a></li>
+                <li><a href="kiallitasok.html">Kiállítások</a></li>
+                <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
+                <li><a href="kapcsolat.html">Elérhetőségek</a></li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Kövessen minket</h4>
+            <div class="social-icons">
+                <a href="#">F</a> 
+                <a href="#">I</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+    </div>
+</footer>
+
+<a href="gyik.html" class="floating-help-btn" title="Gyakran Ismételt Kérdések / Segítség">?</a>
+
+</body>
+</html>

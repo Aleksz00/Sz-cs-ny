@@ -6,107 +6,101 @@
     <title>Programok | MNM Forgách-Lipthay Kastélymúzeum</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
-    
+
     <style>
-        .program-list {
+        /* --- PROGRAMOK KÁRTYÁK STÍLUSA (Esemény rács) --- */
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Reszponzív 3 oszlopos rács */
+            gap: 30px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .event-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
             display: flex;
             flex-direction: column;
-            gap: 25px;
-            list-style: none;
-            padding: 0;
-            max-width: 900px;
-            margin: 40px auto;
         }
 
-        .program-item {
-            display: flex;
-            align-items: center;
-            background: #fff;
-            border-left: 5px solid var(--color-secondary);
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            padding: 20px;
-            transition: transform 0.3s ease;
-        }
-        .program-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
         }
 
-        .program-date {
-            flex-shrink: 0;
+        .event-date-box {
+            background-color: #2c3e50; /* Sötétkék/szürke a dátum kiemelésére */
+            color: #fff;
+            padding: 15px 0;
             text-align: center;
-            width: 120px;
-            margin-right: 30px;
-            padding: 10px;
-            background: var(--color-primary);
-            color: var(--color-background);
-            border-radius: 5px;
-            font-family: var(--font-serif);
-        }
-        .program-date strong {
-            display: block;
-            font-size: 2.2rem;
-            line-height: 1;
-            font-weight: 700;
-        }
-        .program-date span {
-            display: block;
-            font-size: 0.9rem;
-            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
         }
 
-        .program-content {
-            flex-grow: 1;
+        .event-date-box .day {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
         }
-        .program-content h3 {
-            margin: 0 0 5px 0;
-            font-size: 1.8rem;
-            color: var(--color-primary);
-        }
-        .program-content p {
-            margin: 5px 0;
-            font-size: 0.95rem;
-        }
-        .program-details {
-            font-size: 0.85rem;
-            color: var(--color-secondary);
-            font-weight: 600;
+
+        .event-date-box .month-year {
+            font-size: 1.1rem;
             text-transform: uppercase;
-            margin-top: 5px;
+            letter-spacing: 1px;
         }
-        
-        @media (max-width: 600px) {
-             .program-item {
-                flex-direction: column;
-                align-items: flex-start;
-                border-left: none;
-                border-top: 5px solid var(--color-secondary);
-            }
-            .program-date {
-                width: 100%;
-                margin-right: 0;
-                margin-bottom: 15px;
-                background: var(--color-primary);
-                color: var(--color-background);
-                padding: 10px 0;
-            }
-            .program-content h3 {
-                font-size: 1.5rem;
-            }
-            .program-details {
-                text-align: left;
-            }
+
+        .event-content {
+            padding: 20px;
+            flex-grow: 1; /* Hogy a tartalom betöltse a rendelkezésre álló helyet */
+        }
+
+        .event-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #333;
+            margin-top: 0;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .event-button {
+            display: block;
+            text-align: center;
+            padding: 10px 15px;
+            margin-top: 15px;
+            background-color: #8b0000; /* Barna szín a gomboknak */
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+        }
+
+        .event-button:hover {
+            background-color: #a02020;
         }
     </style>
 </head>
 <body>
 
-<header class="hero subpage-hero program-hero"> 
+<header class="hero subpage-hero" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg');"> 
     <div class="overlay"></div>
     <div class="hero-content">
-        <h1>Aktuális Programok</h1>
-        <p>Tárlatvezetések, workshopok és tematikus napok.</p>
+        <h1>Kastélymúzeum Programok</h1>
+        <p>Fedezze fel közelgő rendezvényeinket, tárlatvezetéseinket és családi napjainkat.</p>
     </div>
 </header>
 
@@ -117,70 +111,68 @@
         <li><a href="kiallitasok.html">Kiállítások</a></li>
         <li><a href="galeria.html">Galéria</a></li>
         <li><a href="programok.html" class="active">Programok</a></li>
+        <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
         <li><a href="foglalas.html">Foglalás</a></li>
         <li><a href="kapcsolat.html">Kapcsolat</a></li>
     </ul>
 </nav>
 
 <main>
-    <section class="section text-center">
-        <h2 class="section-title">Eseménynaptár</h2>
-        <p class="lead-text">Fedezze fel közelgő eseményeinket! Kérjük, vegye figyelembe, hogy bizonyos programokhoz előzetes regisztráció szükséges.</p>
+    <section class="section">
+        <h2 class="section-title text-center">Közelgő Eseményeink</h2>
+        <p class="section-subtitle text-center">Rendezvényeinkkel színesítjük a kastélylátogatást, kínálatunkban minden korosztály talál kedvére valót.</p>
         
-        <ul class="program-list">
+        <div class="event-grid">
             
-            <li class="program-item">
-                <div class="program-date">
-                    <strong>14</strong>
-                    <span>JANUÁR</span>
+            <div class="event-card">
+                <div class="event-date-box">
+                    <div class="day">15</div>
+                    <div class="month-year">március, 2026</div>
                 </div>
-                <div class="program-content">
-                    <h3>Hétvégi Tárlatvezetés</h3>
-                    <p>Fókuszban a barokk építészet és a kastély enteriőrje. Ideális a történelmi érdekességek kedvelőinek.</p>
-                    <div class="program-details">11:00 – 12:30 | Találkozó a főbejáratnál | Regisztráció nélkül</div>
+                <div class="event-content">
+                    <h3>Barokk Est a Díszteremben</h3>
+                    <p>Koncert és korhű vacsora a barokk zene kedvelőinek. Esti tárlatvezetés a korszak kiállításaiban.</p>
+                    <a href="foglalas.html" class="event-button">Jegyvásárlás</a>
                 </div>
-            </li>
+            </div>
 
-            <li class="program-item">
-                <div class="program-date">
-                    <strong>20</strong>
-                    <span>JANUÁR</span>
+            <div class="event-card">
+                <div class="event-date-box">
+                    <div class="day">23</div>
+                    <div class="month-year">április, 2026</div>
                 </div>
-                <div class="program-content">
-                    <h3>Interaktív Múzeumpedagógia</h3>
-                    <p>Cím: "Élet a Kastélyban". Foglalkozás 8-12 éves korosztálynak. Kézműves és játékos elemek.</p>
-                    <div class="program-details">14:00 – 16:00 | Csak előzetes bejelentkezéssel | 2500 Ft/fő</div>
+                <div class="event-content">
+                    <h3>Családi Kézműves Nap</h3>
+                    <p>Interaktív foglalkozások gyerekeknek és felnőtteknek. Készítsen saját címert vagy hímzett terítőt!</p>
+                    <a href="kapcsolat.html" class="event-button">További információ</a>
                 </div>
-            </li>
+            </div>
+
+            <div class="event-card">
+                <div class="event-date-box">
+                    <div class="day">10</div>
+                    <div class="month-year">május, 2026</div>
+                </div>
+                <div class="event-content">
+                    <h3>Kastélytörténeti Séta Forgách Istvánnal</h3>
+                    <p>Személyes tárlatvezetés, mely során a kastélyépíttető leszármazottja mutatja be a legtitkosabb zugokat.</p>
+                    <a href="foglalas.html" class="event-button">Regisztráció</a>
+                </div>
+            </div>
             
-            <li class="program-item">
-                <div class="program-date">
-                    <strong>05</strong>
-                    <span>FEBRUÁR</span>
+            <div class="event-card">
+                <div class="event-date-box">
+                    <div class="day">05</div>
+                    <div class="month-year">június, 2026</div>
                 </div>
-                <div class="program-content">
-                    <h3>Barokk Viselet Workshop</h3>
-                    <p>Ismerje meg és készítsen egyszerű kiegészítőket a korabeli viselet ihletésére. Felnőtteknek és idősebb diákoknak.</p>
-                    <div class="program-details">10:00 – 13:00 | Regisztráció szükséges | Korlátozott férőhely</div>
+                <div class="event-content">
+                    <h3>Restaurátor Bemutató Műhelytitkokkal</h3>
+                    <p>Tekintsen be a restaurátorok munkájába, és ismerje meg az évszázados bútorok megmentésének fortélyait.</p>
+                    <a href="jegyinformacio.html" class="event-button">Részletek</a>
                 </div>
-            </li>
-            
-            <li class="program-item">
-                <div class="program-date">
-                    <strong>28</strong>
-                    <span>FEBRUÁR</span>
-                </div>
-                <div class="program-content">
-                    <h3>"Nógrádi Kincsek" – Kurátori Tárlatvezetés</h3>
-                    <p>Kurátorunk vezeti végig a résztvevőket az aktuális időszaki kiállításon. Exkluzív betekintés a gyűjteménybe.</p>
-                    <div class="program-details">17:00 – 18:30 | Regisztráció ajánlott | Ingyenes belépővel</div>
-                </div>
-            </li>
+            </div>
 
-        </ul>
-        
-        <a href="foglalas.html" class="btn primary-btn mt-40">Regisztráció a programokra</a>
-
+        </div>
     </section>
 </main>
 
@@ -198,6 +190,7 @@
                 <li><a href="tortenet.html">Történet</a></li>
                 <li><a href="kiallitasok.html">Kiállítások</a></li>
                 <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="jegyinformacio.html">Jegyinformáció</a></li>
                 <li><a href="kapcsolat.html">Elérhetőségek</a></li>
             </ul>
         </div>
@@ -213,6 +206,8 @@
         <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
     </div>
 </footer>
+
+<a href="gyik.html" class="floating-help-btn" title="Gyakran Ismételt Kérdések / Segítség">?</a>
 
 </body>
 </html>

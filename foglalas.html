@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foglalás | MNM Forgách-Lipthay Kastélymúzeum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        .booking-form {
+            max-width: 500px;
+            margin: 40px auto; /* Centrírozza az űrlapot a szekcióban */
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--color-secondary); /* Kiemelés */
+        }
+
+        .booking-form select,
+        .booking-form input[type="date"] {
+            /* Input stílusok a contact-form-ból öröklődnek, de explicit stílusok a date és select elemeknek */
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            color: var(--color-text);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        /* Input mezők egységesítése */
+        .booking-form input:not([type="submit"]), 
+        .booking-form select,
+        .booking-form textarea {
+            display: block;
+            width: 100%;
+        }
+
+        .booking-form .primary-btn {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero subpage-hero booking-hero"> 
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Látogatás Foglalása</h1>
+        <p>Csoportos bejelentkezés, tárlatvezetés és múzeumpedagógia igénylése.</p>
+    </div>
+</header>
+
+<nav class="menu sticky-nav">
+    <ul>
+        <li><a href="index.html">Főoldal</a></li>
+        <li><a href="tortenet.html">Történet</a></li>
+        <li><a href="kiallitasok.html">Kiállítások</a></li>
+        <li><a href="galeria.html">Galéria</a></li>
+        <li><a href="programok.html">Programok</a></li>
+        <li><a href="foglalas.html" class="active">Foglalás</a></li>
+        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="section text-center">
+        <h2 class="section-title">Bejelentkezés és Igénylés</h2>
+        <p class="lead-text">Kérjük, töltse ki az űrlapot a kívánt látogatási dátum és a szolgáltatás pontos megjelölésével. Csoportos foglalás esetén javasoljuk, hogy legalább két héttel előre regisztráljon.</p>
+        
+        <form class="contact-form booking-form">
+            
+            <div class="form-group">
+                <input type="text" placeholder="Az Ön teljes neve" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="email" placeholder="Email cím" required>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" placeholder="Telefonszám (opcionális)">
+            </div>
+            
+            <div class="form-group">
+                <label for="service-type" class="sr-only"></label>
+                <select id="service-type" required>
+                    <option value="">— Kérem, válasszon szolgáltatást —</option>
+                    <option value="group">Csoportos látogatás (Regisztráció)</option>
+                    <option value="guided">Tárlatvezetés (Fix időpontban)</option>
+                    <option value="pedagogy">Múzeumpedagógiai foglalkozás</option>
+                    <option value="event">Rendezvény/terembérlés (Kapcsolatot javaslunk)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <input type="date" title="Kívánt dátum" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="number" placeholder="Létszám (Fő)" min="1" required>
+            </div>
+            
+            <div class="form-group">
+                <textarea placeholder="Egyéb megjegyzések / Különleges igények"></textarea>
+            </div>
+
+            <button type="submit" class="btn primary-btn">Foglalás Elküldése</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content-new">
+        <div class="footer-col">
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigáció</h4>
+            <ul>
+                <li><a href="tortenet.html">Történet</a></li>
+                <li><a href="kiallitasok.html">Kiállítások</a></li>
+                <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="kapcsolat.html">Elérhetőségek</a></li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Kövessen minket</h4>
+            <div class="social-icons">
+                <a href="#">F</a> 
+                <a href="#">I</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+    </div>
+</footer>
+
+</body>
+</html>

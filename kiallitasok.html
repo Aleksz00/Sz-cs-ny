@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiállítások | MNM Forgách-Lipthay Kastélymúzeum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        .exhibition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .exhibition-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .exhibition-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .exhibition-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .card-content .type {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--color-background);
+            background: var(--color-secondary);
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+        .info-list li:before {
+            content: "•";
+            color: var(--color-secondary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .exhibition-cta {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero subpage-hero exhibitions-hero"> 
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Állandó és Időszaki Kiállítások</h1>
+        <p>A történelem, a művészet és a kultúra gazdag tárháza a kastély falai között.</p>
+    </div>
+</header>
+
+<nav class="menu sticky-nav">
+    <ul>
+        <li><a href="index.html">Főoldal</a></li>
+        <li><a href="tortenet.html">Történet</a></li>
+        <li><a href="kiallitasok.html" class="active">Kiállítások</a></li>
+        <li><a href="galeria.html">Galéria</a></li>
+        <li><a href="programok.html">Programok</a></li>
+        <li><a href="foglalas.html">Foglalás</a></li>
+        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+    </ul>
+</nav>
+
+<main>
+    
+    <section class="section">
+        <h2 class="section-title">Kiemelt Tárlataink</h2>
+        
+        <div class="exhibition-grid">
+
+            <div class="exhibition-card">
+                   <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
+                </a>
+                <div class="card-content">
+                    <span class="type">Állandó</span>
+                    <h3>A Forgáchok évszázadai</h3>
+                    <p>A tárlat bemutatja a kastély építésétől egészen a 20. századig tartó időszakot, fókuszálva a család magánéletére és politikai szerepére.</p>
+                    <div class="exhibition-cta">
+                        <a href="galeria.html" class="link-btn">Képek a tárlatról</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exhibition-card">
+                  <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
+                </a>
+                <div class="card-content">
+                    <span class="type">Állandó</span>
+                    <h3>Nemesi lakosztályok enteriőrje</h3>
+                    <p>Elegáns barokk és klasszicista bútorok, porcelánok és dísztárgyak gyűjteménye, amelyek hűen tükrözik a korabeli nemesi életstílust.</p>
+                    <div class="exhibition-cta">
+                         <a href="foglalas.html" class="link-btn">Tárlatvezetés igénylése</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exhibition-card">
+                  <a href="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Sz%C3%A9cs%C3%A9ny_-_Palace.jpg" alt="A főhomlokzat">
+                </a>
+                <div class="card-content">
+                    <span class="type">Időszaki (2025 tavasz)</span>
+                    <h3>A nógrádi kerámia kincsei</h3>
+                    <p>A régió kézműves örökségét bemutató, frissen nyílt kiállítás, amely a helyi fazekasság remekeit vonultatja fel. Kérdezze meg a recepciót a részletekről.</p>
+                    <div class="exhibition-cta">
+                        <a href="programok.html" class="link-btn">Kapcsolódó programok</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section class="section">
+        <h2 class="section-title">Információk és Foglalkozások</h2>
+        
+        <div class="exhibition-grid">
+            
+            <div class="exhibition-card" style="grid-column: span 1 / auto;">
+                <div class="card-content">
+                    <h3>Tárlatvezetések</h3>
+                    <ul class="info-list">
+                        <li>Felnőtteknek: minden szombaton 11:00-kor.</li>
+                        <li>Iskolai csoportoknak: előzetes bejelentkezéssel.</li>
+                        <li>Idegen nyelvű vezetés (angol/német): kérésre.</li>
+                    </ul>
+                    <div class="exhibition-cta">
+                         <a href="kapcsolat.html" class="primary-btn">Részletek és árak</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exhibition-card" style="grid-column: span 1 / auto;">
+                <div class="card-content">
+                    <h3>Múzeumpedagógia</h3>
+                    <ul class="info-list">
+                        <li>Interaktív órák iskolásoknak (történelem, irodalom).</li>
+                        <li>Kézműves foglalkozások (agyagozás, viselet).</li>
+                        <li>Tematikus napok és táborok.</li>
+                    </ul>
+                    <div class="exhibition-cta">
+                         <a href="foglalas.html" class="primary-btn">Foglalás csoportoknak</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-content-new">
+        <div class="footer-col">
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigáció</h4>
+            <ul>
+                <li><a href="tortenet.html">Történet</a></li>
+                <li><a href="kiallitasok.html">Kiállítások</a></li>
+                <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="kapcsolat.html">Elérhetőségek</a></li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Kövessen minket</h4>
+            <div class="social-icons">
+                <a href="#">F</a> 
+                <a href="#">I</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programok | MNM Forgách-Lipthay Kastélymúzeum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    
+    <style>
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            list-style: none;
+            padding: 0;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .program-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-left: 5px solid var(--color-secondary);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        .program-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-date {
+            flex-shrink: 0;
+            text-align: center;
+            width: 120px;
+            margin-right: 30px;
+            padding: 10px;
+            background: var(--color-primary);
+            color: var(--color-background);
+            border-radius: 5px;
+            font-family: var(--font-serif);
+        }
+        .program-date strong {
+            display: block;
+            font-size: 2.2rem;
+            line-height: 1;
+            font-weight: 700;
+        }
+        .program-date span {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .program-content {
+            flex-grow: 1;
+        }
+        .program-content h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+        .program-content p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+        .program-details {
+            font-size: 0.85rem;
+            color: var(--color-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 600px) {
+             .program-item {
+                flex-direction: column;
+                align-items: flex-start;
+                border-left: none;
+                border-top: 5px solid var(--color-secondary);
+            }
+            .program-date {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 15px;
+                background: var(--color-primary);
+                color: var(--color-background);
+                padding: 10px 0;
+            }
+            .program-content h3 {
+                font-size: 1.5rem;
+            }
+            .program-details {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero subpage-hero program-hero"> 
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Aktuális Programok</h1>
+        <p>Tárlatvezetések, workshopok és tematikus napok.</p>
+    </div>
+</header>
+
+<nav class="menu sticky-nav">
+    <ul>
+        <li><a href="index.html">Főoldal</a></li>
+        <li><a href="tortenet.html">Történet</a></li>
+        <li><a href="kiallitasok.html">Kiállítások</a></li>
+        <li><a href="galeria.html">Galéria</a></li>
+        <li><a href="programok.html" class="active">Programok</a></li>
+        <li><a href="foglalas.html">Foglalás</a></li>
+        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section class="section text-center">
+        <h2 class="section-title">Eseménynaptár</h2>
+        <p class="lead-text">Fedezze fel közelgő eseményeinket! Kérjük, vegye figyelembe, hogy bizonyos programokhoz előzetes regisztráció szükséges.</p>
+        
+        <ul class="program-list">
+            
+            <li class="program-item">
+                <div class="program-date">
+                    <strong>14</strong>
+                    <span>JANUÁR</span>
+                </div>
+                <div class="program-content">
+                    <h3>Hétvégi Tárlatvezetés</h3>
+                    <p>Fókuszban a barokk építészet és a kastély enteriőrje. Ideális a történelmi érdekességek kedvelőinek.</p>
+                    <div class="program-details">11:00 – 12:30 | Találkozó a főbejáratnál | Regisztráció nélkül</div>
+                </div>
+            </li>
+
+            <li class="program-item">
+                <div class="program-date">
+                    <strong>20</strong>
+                    <span>JANUÁR</span>
+                </div>
+                <div class="program-content">
+                    <h3>Interaktív Múzeumpedagógia</h3>
+                    <p>Cím: "Élet a Kastélyban". Foglalkozás 8-12 éves korosztálynak. Kézműves és játékos elemek.</p>
+                    <div class="program-details">14:00 – 16:00 | Csak előzetes bejelentkezéssel | 2500 Ft/fő</div>
+                </div>
+            </li>
+            
+            <li class="program-item">
+                <div class="program-date">
+                    <strong>05</strong>
+                    <span>FEBRUÁR</span>
+                </div>
+                <div class="program-content">
+                    <h3>Barokk Viselet Workshop</h3>
+                    <p>Ismerje meg és készítsen egyszerű kiegészítőket a korabeli viselet ihletésére. Felnőtteknek és idősebb diákoknak.</p>
+                    <div class="program-details">10:00 – 13:00 | Regisztráció szükséges | Korlátozott férőhely</div>
+                </div>
+            </li>
+            
+            <li class="program-item">
+                <div class="program-date">
+                    <strong>28</strong>
+                    <span>FEBRUÁR</span>
+                </div>
+                <div class="program-content">
+                    <h3>"Nógrádi Kincsek" – Kurátori Tárlatvezetés</h3>
+                    <p>Kurátorunk vezeti végig a résztvevőket az aktuális időszaki kiállításon. Exkluzív betekintés a gyűjteménybe.</p>
+                    <div class="program-details">17:00 – 18:30 | Regisztráció ajánlott | Ingyenes belépővel</div>
+                </div>
+            </li>
+
+        </ul>
+        
+        <a href="foglalas.html" class="btn primary-btn mt-40">Regisztráció a programokra</a>
+
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content-new">
+        <div class="footer-col">
+            <h4>Kapcsolat</h4>
+            <p>Szécsény, Ady Endre u. 7, 3170</p>
+            <p>+36 32 370 000</p>
+            <p>info@kastelymuzeum.hu</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigáció</h4>
+            <ul>
+                <li><a href="tortenet.html">Történet</a></li>
+                <li><a href="kiallitasok.html">Kiállítások</a></li>
+                <li><a href="galeria.html">Galéria</a></li>
+                <li><a href="kapcsolat.html">Elérhetőségek</a></li>
+            </ul>
+        </div>
+        <div class="footer-col social-col">
+            <h4>Kövessen minket</h4>
+            <div class="social-icons">
+                <a href="#">F</a> 
+                <a href="#">I</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 MNM Forgách-Lipthay Kastélymúzeum • Minden jog fenntartva</p>
+    </div>
+</footer>
+
+</body>
+</html>
